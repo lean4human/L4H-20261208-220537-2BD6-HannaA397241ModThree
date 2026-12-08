@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All natural coefficient indices are admitted. The seed clauses handle the two initial degrees separately.",
+      "clause": "normalized-series",
+      "conclusion": "The universal target applies to the unique normalized series specified in the source because the fixed upstream existence theorem provides that series.",
+      "definitions": "PowerSeries.coeff n A is the coefficient [x^n]A(x), and PowerSeries ℤ is the formal power-series ring over the source's integers.",
+      "dependencies": "The source phrase is in the frozen README line 5 and the archived OEIS entry. The Lean binding is the first binder of wishpool_target_prop in Target.lean.",
+      "hypotheses": "The target's A is restricted to integer coefficients, as required by the source sequence and its displayed integer data.",
+      "nonvacuity": "DiagonalPowerRatioAllOdd.generating_equation constructs the intended witness and its first coefficients agree with the OEIS data.",
+      "quantifiers": "The target quantifies every A : PowerSeries ℤ, which is the universal form needed to state the property for any normalized series satisfying the source conditions.",
+      "scope_and_credit": "The series is OEIS A397241, proposed by Paul D. Hanna. The target does not re-claim the all-odd or modulo-four comments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero and one are included explicitly and are excluded from the later residue conclusion by its n>2 guard.",
+      "clause": "seed-coefficients",
+      "conclusion": "The normalizing seeds used by uniqueness are exactly the source seeds.",
+      "definitions": "coeff 0 and coeff 1 are the constant and linear coefficients.",
+      "dependencies": "The seed clauses occur in the frozen README definitions and in the archived OEIS example and PARI initialization.",
+      "hypotheses": "Both coefficients are fixed to the integer one, matching a(0)=a(1)=1 from the source offset and example.",
+      "nonvacuity": "The upstream generatingSeries satisfies both equalities by generating_equation.",
+      "quantifiers": "The two equalities are hypotheses for every target series.",
+      "scope_and_credit": "These are defining data supplied by Hanna's entry, not an additional hypothesis invented by the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the equation is included. The cast of n-1 is integer subtraction, so the strict lower bound prevents any ambiguity at the first equation.",
+      "clause": "diagonal-equation",
+      "conclusion": "The equality has the same direction and multipliers n and n-1 as the source formula.",
+      "definitions": "Formal powers A^n and A^(n+1) and coefficient extraction implement the displayed diagonal coefficients. Natural n is cast to ℤ before multiplication, matching the integer ring.",
+      "dependencies": "The source is OEIS NAME and FORMULA (1). The fixed declaration is DiagonalPowerRatioAllOdd.generating_equation at the pinned revision.",
+      "hypotheses": "The equation is imposed for each n>1 and no equation is imposed at n=0 or n=1.",
+      "nonvacuity": "The upstream generating_equation proves this equation for the constructed generatingSeries, and the archived example checks n=2,3,4,5 numerically.",
+      "quantifiers": "The target ranges over all natural n with 1<n, exactly the strict range n>1 in the source.",
+      "scope_and_credit": "The recurrence is Hanna's defining relation. TrureTuring receives credit only for the later formal proof and the construction and uniqueness infrastructure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target intentionally leaves n=0,1,2 outside the conjectural claim. The source's displayed initial values give 1,1,1 at those degrees.",
+      "clause": "mod-three-conclusion",
+      "conclusion": "The result is coeff n A % 3 = 2, with the same residue and strict index bound as the source comment.",
+      "definitions": "The integer remainder operator % 3 expresses the OEIS congruence a(n) == 2 (mod 3).",
+      "dependencies": "The source is the second COMMENTS line of A397241. The fixed declaration is DiagonalPowerRatioModTwelve.hanna_conjecture_mod_three at lines 693-696 of the pinned module.",
+      "hypotheses": "The conclusion is conditional on the normalized series and the defining equation already established in the preceding clauses.",
+      "nonvacuity": "For the constructed series, the pinned theorem hanna_conjecture_mod_three proves the conclusion for every n>2.",
+      "quantifiers": "The target concludes for every natural n satisfying 2<n.",
+      "scope_and_credit": "Paul D. Hanna is the proposer. The formal proof is credited to the fixed TrureTuring theorem and the downstream Solution.lean wrapper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "734c417faa8002ed0645c245db71e29666934d5065bfc1d05c4c4f090c17465d",
+  "repository": "lean4human/L4H-20261208-220537-2BD6-HannaA397241ModThree",
+  "reviewer_operation": "site-review-l49CcHc20KbBFaQT0bK-L7jRyZaG-CIXPdh7Y-jYKAA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A397241 entry at published revision 12 states the generating equation in NAME and FORMULA (1), gives the seeds and initial coefficients in DATA and EXAMPLE, and records the exact second comment 'Conjecture: a(n) == 2 (mod 3) for n > 2'. The archived revision history identifies Paul D. Hanna's revision 3 at 14:15:04 EDT on 19 June 2026 as the insertion point and the published revision 12 on 20 June 2026 as retaining it. The frozen README repeats the same statement and assumptions. The target contains every source condition and conclusion with matching domains and strict bounds. The fixed upstream existence and uniqueness theorem supplies the normalized integer series, and the fixed modulo-three theorem supplies the universal conclusion. The neighboring comments are explicitly tracked as separate dossiers.",
+  "source_digest": "a2f493e1495f91e3b32abb7de1131f675b32802f09caeec8403b9f06c85b4e19",
+  "target_id": "proposition"
+}

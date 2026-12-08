@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the normalized generating series of OEIS A397241 specified below.",
+      "id": "normalized-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(0)=a(1)=1$",
+      "id": "seed-coefficients",
+      "lean_fragment": "PowerSeries.coeff 0 A = 1 →\n    PowerSeries.coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n[x^n]A(x)^n=(n-1)[x^n]A(x)^{n+1}\\qquad(n>1).",
+      "id": "diagonal-equation",
+      "lean_fragment": "(∀ n : ℕ, 1 < n →\n      (n : ℤ) * PowerSeries.coeff n (A ^ n) =\n        ((n : ℤ) - 1) * PowerSeries.coeff n (A ^ (n + 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)\\equiv 2\\pmod{3}$ for every integer $n>2$.",
+      "id": "mod-three-conclusion",
+      "lean_fragment": "∀ n : ℕ, 2 < n → PowerSeries.coeff n A % 3 = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0f080f1a2c9fe63d3a0458b3b1fc86bd6deab57",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks for the residue of every coefficient of degree greater than two, for every integer power series satisfying the two seed conditions and the defining diagonal equation. The fixed TrureTuring declaration proves exactly that universal residue statement.",
+      "credit": "Paul D. Hanna added the conjecture in revision 3 of OEIS A397241 on 19 June 2026. The fixed TrureTuring declaration hanna_conjecture_mod_three is the formal prior solution, while generating_equation and generating_unique establish the normalized integer series used by the target.",
+      "motivation": "OEIS A397241 defines an integer generating series by a diagonal coefficient recurrence and records the residue-two modulo-three assertion as its second conjectural comment.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the normalized generating series of OEIS A397241 specified below. Prove that $a(n)\\equiv 2\\pmod{3}$ for every integer $n>2$.",
+      "title": "Hanna’s modulo 3 conjecture for OEIS A397241"
+    },
+    "zh": {
+      "contribution": "冻结目标要求对所有满足两个初值和对角生成方程的整数形式幂级数，证明次数大于二的每个系数模三余二。固定 TrureTuring 声明正好证明这一全称结论。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月 19 日在 OEIS A397241 第 3 版加入该猜想。固定 TrureTuring 声明 hanna_conjecture_mod_three 给出形式化解答，generating_equation 与 generating_unique 建立目标所用的正规化整系数级数。",
+      "motivation": "OEIS A397241 用对角系数递推定义整系数生成级数，并在第二条评论猜想中提出系数三次以上模三余二的断言。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 为满足下列条件的 OEIS A397241 生成级数。证明对每个整数 $n>2$，都有 $a(n)\\equiv 2\\pmod{3}$。",
+      "title": "Hanna 的 OEIS A397241 模 3 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-220537-2BD6-HannaA397241ModThree",
+  "review_scope": {
+    "boundary_cases": "The hypotheses explicitly fix degrees zero and one. The recurrence starts at n>1, and the conclusion starts at n>2, exactly as in the OEIS text. The strict natural-number guards preserve these boundary cases, and no conclusion is asserted for n=0,1,2.",
+    "correspondence": {
+      "conclusion": "For every natural n greater than two, the degree-n integer coefficient has Euclidean remainder two modulo three. This is the Lean form of the source's a(n) == 2 (mod 3).",
+      "correspondence": "The target's coefficient, seed, recurrence, and conclusion clauses map directly to the four source clauses. The source describes the unique normalized series. The fixed upstream generating_equation supplies its existence and generating_unique identifies any target series with it, so the universal conditional target covers the source series and has the same conclusion.",
+      "definitions": "The source's coefficient notation [x^n] is represented by PowerSeries.coeff n. The source's integer formal series is represented by PowerSeries ℤ, and exponentiation is formal power-series multiplication.",
+      "hypotheses": "The target quantifies an arbitrary integer formal power series, fixes coefficients zero and one to one, and imposes the diagonal identity for every natural n greater than one.",
+      "reviewer": "site-review-l49CcHc20KbBFaQT0bK-L7jRyZaG-CIXPdh7Y-jYKAA",
+      "scope": "This review covers only the second COMMENTS conjecture of A397241. The all-odd and modulo-four comments are separate same-batch dossiers. The later limit and decimal constant comments are separate unresolved asymptotic questions.",
+      "source_statement": "OEIS A397241 published revision 12, second COMMENTS line, with the NAME and FORMULA (1) defining the generating series and its diagonal recurrence. Revision 3 records the insertion by Paul D. Hanna."
+    },
+    "dependencies": "The source text and local archived entry provide the defining equation, initial values, conjecture, author and revision history. The fixed TrureTuring revision 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29 provides DiagonalPowerRatioAllOdd.generating_equation and generating_unique and DiagonalPowerRatioModTwelve.hanna_conjecture_mod_three.",
+    "domains": "Natural indices, integer coefficients and formal power series in PowerSeries ℤ.",
+    "nonvacuity": "The fixed upstream generating_equation proves existence of a PowerSeries ℤ satisfying the two seed conditions and the recurrence. Its initial coefficients agree with the OEIS example 1,1,1,11,191,..., so the target's assumptions describe the intended series.",
+    "preparer": "site-publication-d0f080f1a2c9fe63d3a0458b3b1fc86bd6deab57",
+    "reviewer": "site-review-l49CcHc20KbBFaQT0bK-L7jRyZaG-CIXPdh7Y-jYKAA",
+    "source_sha256": "a2f493e1495f91e3b32abb7de1131f675b32802f09caeec8403b9f06c85b4e19",
+    "target_digest": "291d3ac80b35f122e7a39e3ae4449554d7d4739a40a909b78cf12ae7df5fe20d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A397241, revision 12, second COMMENTS line, “Conjecture: a(n) == 2 (mod 3) for n > 2.” FORMULA (1), EXAMPLE and the PARI program specify the defining equation and seeds.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence in the June 2026 OEIS entry. TrureTuring proves the congruence in DiagonalPowerRatioModTwelve.hanna_conjecture_mod_three. Its DiagonalPowerRatioAllOdd module proves existence and uniqueness for the normalized integer generating series.",
+    "revision": "d0f080f1a2c9fe63d3a0458b3b1fc86bd6deab57",
+    "sha256": "a2f493e1495f91e3b32abb7de1131f675b32802f09caeec8403b9f06c85b4e19"
+  },
+  "source_digest": "a2f493e1495f91e3b32abb7de1131f675b32802f09caeec8403b9f06c85b4e19",
+  "sources": {
+    "README.md": {
+      "sha256": "a2f493e1495f91e3b32abb7de1131f675b32802f09caeec8403b9f06c85b4e19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\n/-- The second conjecture in the COMMENTS of OEIS A397241. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.coeff 0 A = 1 →\n    PowerSeries.coeff 1 A = 1 →\n    (∀ n : ℕ, 1 < n →\n      (n : ℤ) * PowerSeries.coeff n (A ^ n) =\n        ((n : ℤ) - 1) * PowerSeries.coeff n (A ^ (n + 1))) →\n    ∀ n : ℕ, 2 < n → PowerSeries.coeff n A % 3 = 2\n",
+    "state": "preparing",
+    "target_digest": "291d3ac80b35f122e7a39e3ae4449554d7d4739a40a909b78cf12ae7df5fe20d"
+  },
+  "target_id": "proposition"
+}

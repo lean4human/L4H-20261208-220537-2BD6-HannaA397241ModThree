@@ -24,6 +24,30 @@
           "value": "该猜想确定三次项及以后各项系数模 3 的余数，结合起始系数即可确定整个生成级数模 3 的化简。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypotheses explicitly fix degrees zero and one. The recurrence starts at n>1, and the conclusion starts at n>2, exactly as in the OEIS text. The strict natural-number guards preserve these boundary cases, and no conclusion is asserted for n=0,1,2.",
+        "correspondence": {
+          "conclusion": "For every natural n greater than two, the degree-n integer coefficient has Euclidean remainder two modulo three. This is the Lean form of the source's a(n) == 2 (mod 3).",
+          "correspondence": "The target's coefficient, seed, recurrence, and conclusion clauses map directly to the four source clauses. The source describes the unique normalized series. The fixed upstream generating_equation supplies its existence and generating_unique identifies any target series with it, so the universal conditional target covers the source series and has the same conclusion.",
+          "definitions": "The source's coefficient notation [x^n] is represented by PowerSeries.coeff n. The source's integer formal series is represented by PowerSeries ℤ, and exponentiation is formal power-series multiplication.",
+          "hypotheses": "The target quantifies an arbitrary integer formal power series, fixes coefficients zero and one to one, and imposes the diagonal identity for every natural n greater than one.",
+          "reviewer": "site-review-l49CcHc20KbBFaQT0bK-L7jRyZaG-CIXPdh7Y-jYKAA",
+          "scope": "This review covers only the second COMMENTS conjecture of A397241. The all-odd and modulo-four comments are separate same-batch dossiers. The later limit and decimal constant comments are separate unresolved asymptotic questions.",
+          "source_statement": "OEIS A397241 published revision 12, second COMMENTS line, with the NAME and FORMULA (1) defining the generating series and its diagonal recurrence. Revision 3 records the insertion by Paul D. Hanna."
+        },
+        "dependencies": "The source text and local archived entry provide the defining equation, initial values, conjecture, author and revision history. The fixed TrureTuring revision 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29 provides DiagonalPowerRatioAllOdd.generating_equation and generating_unique and DiagonalPowerRatioModTwelve.hanna_conjecture_mod_three.",
+        "domains": "Natural indices, integer coefficients and formal power series in PowerSeries ℤ.",
+        "evidence": {
+          "audit_sha256": "0e59f8de2415a1cafff3516c0e522c96c4c0e162655e14f50e2e74d5027ed85b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "734c417faa8002ed0645c245db71e29666934d5065bfc1d05c4c4f090c17465d"
+        },
+        "nonvacuity": "The fixed upstream generating_equation proves existence of a PowerSeries ℤ satisfying the two seed conditions and the recurrence. Its initial coefficients agree with the OEIS example 1,1,1,11,191,..., so the target's assumptions describe the intended series.",
+        "preparer": "site-publication-d0f080f1a2c9fe63d3a0458b3b1fc86bd6deab57",
+        "reviewer": "site-review-l49CcHc20KbBFaQT0bK-L7jRyZaG-CIXPdh7Y-jYKAA",
+        "source_sha256": "a2f493e1495f91e3b32abb7de1131f675b32802f09caeec8403b9f06c85b4e19",
+        "target_digest": "291d3ac80b35f122e7a39e3ae4449554d7d4739a40a909b78cf12ae7df5fe20d"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "d0f080f1a2c9fe63d3a0458b3b1fc86bd6deab57",
         "sha256": "a2f493e1495f91e3b32abb7de1131f675b32802f09caeec8403b9f06c85b4e19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "291d3ac80b35f122e7a39e3ae4449554d7d4739a40a909b78cf12ae7df5fe20d"
     }
   }
